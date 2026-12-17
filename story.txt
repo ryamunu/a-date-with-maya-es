@@ -1,0 +1,332 @@
+# ============================================================
+#  A Date with Maya: the story file
+#  index.html reads this file (story.txt, same folder) when the page loads.
+#  Edit and save it, then refresh the page. Nothing else needs touching.
+# ============================================================
+#
+# COMMANDS
+#   maya: text           Maya speaks          mc: text     the player speaks
+#   "text"               narration / the MC's thoughts (no name tab)
+#   scene name           switch background (clears sprites)
+#   show maya center happy      show / change a sprite (left, center, right)
+#   hide maya            remove a sprite
+#   wait 1.5             hide the text box and pause 1.5 seconds (plain "wait" = 1)
+#   cg name / cg off     show / leave full-screen event art (unlocks in the Gallery)
+#   menumusic name       the song for the title screen (defined with "track")
+#   music name           play a song defined with "track" (or the built-in pads: calm, tense; "music off" stops)
+#   credits ... end credits   a timed credits roll, one line at a time (see the bottom of this file)
+#   paper ... end paper       a sheet of paper shown full screen; click to turn to the next one
+#   end                  finish the story
+#   {player}             the name typed on New Game
+#
+# Lines starting with # are comments and are ignored.
+
+title Una cita con Maya
+
+# --- CHARACTERS ---
+char maya "Maya" #a8241a
+char mc "{player}" #3d5a80
+char soei "Soei" #6b8f71
+
+# --- RESERVED NAMES ---
+# Names the player is not allowed to pick for themselves. Separate with commas.
+# Case, accents, spaces and punctuation are ignored, and a name is also refused when it
+# appears as a whole word (so "vera smith" is blocked but "Veracruz" is fine).
+reservednames Maya, Mymy, Coco, Soei, Vera, Ravi
+
+# --- BACKGROUNDS (files go in the images folder) ---
+bg black #000
+# A plain white screen for the epilogue (leave it as a 6-digit colour so the dark edge shading turns off).
+bg white #ffffff
+bg classroom images/classroom.png
+bg mcbedroom images/mcbedroom.png
+bg housefrontdoor images/housefrontdoor.png
+bg hallway images/hallway.png
+bg mayaroom images/mayaroom.png
+bg mayaroom_dark images/mayaroom_dark.png
+
+# --- MAYA SPRITES ---
+# "_talk" versions are used while she is speaking; if one is missing the normal one is used.
+sprite maya neutral images/maya.png
+sprite maya happy images/maya_happy.png
+sprite maya menu images/maya_mm.png
+sprite maya neutral_talk images/maya_talk.png
+sprite maya happy_talk images/maya_happy_talk.png
+sprite maya nervous images/maya_nervous.png
+sprite maya lookaway images/maya_lookaway.png
+sprite maya cryopenlookaway images/maya_cryopenlookaway.png
+sprite maya cryfrownlookaway images/maya_cryfrownlookaway.png
+sprite maya cryfrownlookdown images/maya_cryfrownlookdown.png
+sprite maya cryopenlookingdown images/maya_cryopenlookingdown.png
+
+# --- SOEI ---
+# soei.png is her idle sprite, soei_talk.png is used while she is speaking.
+sprite soei neutral images/soei.png
+sprite soei neutral_talk images/soei_talk.png
+
+# --- CGS ---
+cg crycg images/maya_crycg.png "Maya llorando"
+
+# --- MUSIC ---
+# track name "audio file" "Song title" "Artist" "cover image"
+# While a track plays, a little card with the cover, title and artist shows in the bottom left.
+track ikbenhetmaar "music/Ik ben het maar.mp3" "Ik ben het maar" "Studio Massa" "images/Ik ben het maar.jpeg"
+
+# Main menu song: plays on the title screen (and whenever you come back to it) and loops.
+# It has no title/artist, so no now-playing card shows. Add "Song title" "Artist" after the file to show one.
+track menu "music/Naar Huis (Going Home).mp3"
+
+# Reprise: plays after the credits, on a loop (the word "loop" at the end makes a track repeat).
+track reprise "music/Naar Huis (Reprise).mp3" loop
+
+# Maya's room scene: starts when the hallway appears and keeps looping through the whole scene.
+track pasfoto "music/Pasfoto (Passport Photo) - Ongezellig OST.mp3" loop
+
+# Epilogue on the white screen: loops until the credits song takes over.
+track jetaime "music/Je t'aime (I Love You) - Ongezellig OST.mp3" loop
+menumusic menu
+
+# ============================================================
+#  CHAPTER 1
+# ============================================================
+label start
+scene black
+wait 1
+"."
+".."
+"…"
+"Llevamos dos semanas saliendo."
+"Desde entonces no hemos salido juntos en público."
+"Bueno, entiendo por qué. Es tímida."
+"Y eso es lo que más me gusta de ella."
+"Se ve tierna cuando está tímida. También es graciosa, aunque nadie lo sabría porque no habla con nadie."
+"En fin, volviendo al tema. Solo hemos pasado tiempo juntos en la escuela y en mi casa."
+"Esta vez voy a convencerla."
+
+scene classroom
+wait 1.5
+show maya center neutral
+"Y ahora Maya se queda dormida mientras me cuenta otra historia."
+
+maya: …Entonces Mymy, siendo la japonesa egocéntrica que es, decide…
+maya: ...Espera. ¿Qué estaba diciendo?
+mc: Estabas hablando de Mymy.
+maya: Ah, sí.
+"Mira el teléfono, intentando recordar por dónde iba."
+maya: …Da igual. De todos modos es tonta.
+mc: No te cae muy bien, ¿verdad?
+maya: No me cae mal.
+mc: Acabas de llamarla idiota.
+maya: Eso es distinto.
+
+show maya center happy
+"Se le escapa una risita."
+mc: Oye, Maya.
+maya: ¿Mmm?
+mc: ¿Quieres hacer algo mañana después de clases?
+show maya center neutral
+maya: ...¿Como qué?
+mc: No sé. ¿Quizá ir a algún sitio?
+maya: ¿A algún sitio?
+mc: Sí. Afuera, por ejemplo.
+"Me mira por un momento."
+
+maya: …¿Afuera?
+mc: Sí, ya sabes. Ese lugar que tiene cielo y esas cosas.
+maya: …
+maya: Eres tonto.
+mc: ¡Lo digo en serio!
+
+show maya center happy
+"Suelta una risita y se tapa la boca."
+maya: Ya sé, ya sé...
+"Su expresión cambia."
+
+show maya center neutral
+maya: ...¿Adónde iríamos?
+mc: Hay un parque cerca de mi casa. Podríamos ir allí.
+
+show maya center happy
+maya: ¿Entonces vamos a tu casa?
+"A veces me pregunto qué pasa por la cabeza de esta chica."
+mc: No, iremos al parque que queda cerca de mi casa.
+
+show maya center neutral
+maya: Ah.
+show maya center happy
+maya: Al menos... ¿estaremos juntos?
+mc: ¡Sí! Además, el paisaje de allí será precioso.
+"Aunque no tanto como ella. Dios, podría mirarla durante siglos."
+
+maya: …Está bien, iremos. Mañana.
+mc: De acuerdo, ya quiero que llegue.
+
+# ------------------------------------------------------------
+#  NEXT DAY
+# ------------------------------------------------------------
+scene black
+wait 1.2
+scene classroom
+"Otro día de clases. ¡Hoy Maya y yo iremos al parque en nuestra cita!"
+"Llegué primero a la escuela, me senté y empecé a esperar a Maya."
+"."
+".."
+"…"
+"Ya han pasado quince minutos de clase."
+"Y todavía no aparece."
+"Nunca hace esto, a menos que esté enferma."
+"Si está enferma, llamaré a su mamá después de clases para preguntarle si puedo ir a verla."
+
+wait 2
+scene mcbedroom
+"Por fin terminaron las clases. Ahora puedo llamar para preguntar si puedo verla."
+
+"*Suena el teléfono*"
+"*Tono de llamada*"
+"*Tono de llamada*"
+"*Contestan*"
+
+# Soei is only a text box on the phone. She gets a sprite when she opens the door.
+soei: ¿Hola?
+mc: Hola, ¿puedo pasar a ver cómo está Maya? Hoy no fue a la escuela y me preocupé un poco porque habíamos quedado en hacer algo.
+soei: …¡Oh! ¡El novio de Maya! {player}, claro que puedes venir a verla. Está en su cuarto; vomitó esta mañana.
+mc: Gracias, señora. Llegaré en un momento.
+soei: ¡Cuando quieras! ¡Adiós! Y puedes llamarme Soei; no tienes que decirme señora.
+mc: Ah, está bien. Adiós, Soei.
+
+"*Cuelgo*"
+"¿Vomitó? Entonces sí está enferma."
+"Iré a verla ahora mismo."
+wait 1
+"¡¿Dónde están las llaves del carro?!"
+
+scene housefrontdoor
+"*Toc toc*"
+"*Soei abre la puerta*"
+# Soei makes her first appearance here.
+show soei center neutral
+soei: ¡Hola, {player}! Está en su cuarto, como te dije, pero... bueno.
+mc: Está bien, gracias.
+
+scene hallway
+music pasfoto
+wait 2
+scene mayaroom_dark
+"…"
+"Está oscuro aquí."
+"Enciendo la luz."
+scene mayaroom
+mc: ¿Maya?
+
+show maya center neutral
+maya: ¡A-ah! ¡Eh! {player}, ¿p-por qué estás aquí?
+mc: Quería ver cómo estabas. Teníamos planes hoy, ¿recuerdas?
+show maya center nervous
+maya: Ah, sí... Yo... eh... ¡lo olvidé!
+
+wait 1
+mc: Dime la verdad, Maya. ¿Por qué no viniste hoy?
+show maya center lookaway
+maya: Yo... eh... es que...
+maya: Por favor... apaga la luz.
+"Bueno..."
+"*Apago la luz*"
+
+scene mayaroom_dark
+show maya center cryopenlookaway
+maya: ...
+show maya center cryfrownlookaway
+maya: P-perdón... te decepcioné...
+".."
+show maya center cryfrownlookdown
+mc: Maya, no llores.
+"Me acerco a ella."
+mc: Mírame, Maya.
+show maya center cryopenlookingdown
+"Maya me mira con lágrimas corriéndole por el rostro."
+
+cg crycg
+maya: ...Siento que no voy a encajar.
+mc: No tienes que preocuparte por encajar, Maya. No tenemos que ir a ningún lugar grande o elegante. Me basta con estar aquí contigo.
+maya: ...¿Lo dices en serio...?
+mc: Sí, Maya. Lo digo de verdad. Si no quieres hacerlo, no voy a obligarte.
+maya: ...Y-ya veo.
+mc: Entonces, ¿qué quieres hacer ahora? Tú mandas.
+maya: ..
+maya: No me hagas reír.
+"Maya suelta una risita."
+maya: ...¡Pero te lo prometo! Voy a mejorar y saldré en público... contigo... a mi lado.
+"¿Está avergonzada? ¿O solo nerviosa?"
+mc: Tómate todo el tiempo que necesites, Maya. Estoy aquí contigo.
+
+# ------------------------------------------------------------
+#  EPILOGUE: fade into a plain white background, no characters, only the text box.
+# ------------------------------------------------------------
+scene white
+music jetaime
+wait 1.2
+"Bueno, aquí termina esta larga historia."
+"Sé que quizá no te parezca gran cosa, pero ese fue el día de la promesa de Maya, que nos llevó al mejor futuro de mi... no, de nuestras vidas."
+"Maya acabó cumpliendo su promesa, unos tres años después."
+"Diez años después (lo sé, pasó mucho tiempo), nos casamos."
+"Un año después tuvimos nuestro primer hijo. Se llamaba Ruben Schoppenboer."
+"Dos años después nació su hermana, Eefje Schoppenboer."
+"Ahora Ruben tiene quince años y Eefje, trece."
+"Maya y yo seguimos juntos, felices y con un matrimonio saludable."
+"¿No es un buen final?"
+
+# ------------------------------------------------------------
+#  CREDITS
+#  Each line fades in, stays 1-5 seconds and fades out, one at a time, over a dark,
+#  blurred background that cycles through every CG. The timing is stretched so the roll
+#  lasts exactly as long as the song. The song's real length is read from the audio file;
+#  the number after "credits" (1:14 = 74 seconds) is only a fallback.
+#  Formatting: "! text" = big heading, "~ text" = smaller dim line,
+#  "Role - Name" = role in colour, an empty line = a short pause with just the background.
+# ------------------------------------------------------------
+wait 1.5
+music ikbenhetmaar
+credits 74
+! Una novela visual de kerosene
+
+Guion - kerosene
+Arte de personajes - kerosene
+Fondos - kerosene, /maya/
+Música - Studio Massa
+
+Personajes de Studio Massa
+Maya de Studio Massa
+Nada de esto existiría, incluido Mayawin, sin Massa.
+
+Gracias por jugar esta novela visual (ojalá te haya gustado), leyendas. ¡Hasta la próxima!
+
+~ ¿Quizá una historia de Mymy o Coco?
+
+~ Ni de broma, jaja.
+end credits
+
+# ------------------------------------------------------------
+#  LETTERS
+#  Once the credits finish, the reprise starts (looping) and two pieces of paper are shown one
+#  at a time. Click to turn the page; after the last one a "Back to title" button appears.
+#  Formatting: the first line is the heading, an empty line starts a new paragraph with a gap,
+#  and a line starting with ">" is a sign-off, aligned right. The writing shrinks to fit the sheet.
+# ------------------------------------------------------------
+wait 1.5
+music reprise
+
+paper
+Para Mayawin:
+Desde que encontré Mayawin, siendo yo también fan de Maya, he sentido muchísima alegría. No solo por Maya, sino por todas las personas del sitio. Es muy lindo formar parte de una comunidad donde todos queremos a Maya. Gracias de nuevo a Mayawin por hacerme sentir esta felicidad.
+end paper
+
+paper
+Ongezellig:
+Aunque no es el mejor fandom, sigo queriendo mucho la serie. Me encanta la premisa: una chica neerlandesa y belga, poco sociable y tímida, con dos hermanas muy distintas a ella. Da pena que una serie con tanto potencial acabara así: Ongezellig no fue elegida para continuar y Studio Massa no pudo financiarla, etcétera. Sobre el fandom, creo que Mymy contribuyó a que se fuera al desastre. En la historia, Mymy es una estudiante rebelde que planea hacer un «schoolocaust». Se entiende que atrajera al tipo de personas equivocadas: comunidades y gente que glorifica los tiroteos masivos. Para cerrar con una nota positiva, gracias a Massa por crear Ongezellig y esforzarse tanto en ella. Sin él, no tendríamos nada de esto.
+
+Gracias por leer Una cita con Maya.
+
+> Con cariño, kerosene.
+end paper
+
+end

@@ -1,0 +1,20 @@
+# Una cita con Maya — traducción personal al español
+
+Esta carpeta contiene una copia en español para uso personal. No se publica ni modifica el juego original.
+
+## Jugar en el computador
+
+1. Extrae el ZIP a una carpeta.
+2. Abre PowerShell en esa carpeta.
+3. Ejecuta `python -m http.server 8000` (en Windows también puedes usar `py -m http.server 8000`).
+4. En el mismo computador, abre `http://localhost:8000`.
+
+No abras `index.html` directamente desde el Explorador: el juego necesita cargar `story.txt` por HTTP.
+
+## Jugar en un teléfono conectado a la misma red Wi-Fi
+
+1. En el computador, ejecuta `iniciar-servidor.ps1` desde esta carpeta.
+2. El script muestra la dirección local del computador, por ejemplo `http://192.168.1.20:8000`.
+3. Abre esa dirección en el navegador del teléfono. El teléfono y el computador deben estar en la misma red Wi-Fi y el servidor debe seguir abierto.
+
+La copia queda alojada solo en tu computador y no se publica en Internet. Al cerrar la ventana del servidor, deja de estar disponible.
