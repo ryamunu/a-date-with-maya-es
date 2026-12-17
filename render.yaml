@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: a-date-with-maya-es
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
