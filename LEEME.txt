@@ -1,6 +1,13 @@
-# Una cita con Maya — traducción personal al español
+# Una cita con Maya — traducción no oficial al español
 
-Esta carpeta contiene una copia en español para uso personal. No se publica ni modifica el juego original.
+Proyecto de fans que ofrece una traducción personal al español de *A Date With Maya*. No es una versión oficial, ni está afiliada, aprobada o patrocinada por el creador del juego.
+
+## Créditos
+
+- **Juego original, historia, código, personajes, música e ilustraciones:** [kerohsene](https://github.com/kerohsene/A-Date-with-Maya) y los titulares de derechos correspondientes. Todo el crédito de la obra original les pertenece.
+- **Traducción no oficial al español:** Jhordan Peralta Lozano Lee (`ryamunu`).
+
+El crédito y este aviso no conceden permiso para redistribuir el juego ni sus materiales. Esta copia se conserva para uso personal; no debe publicarse en Internet ni compartirse sin autorización de los titulares.
 
 ## Jugar en el computador
 
@@ -17,4 +24,4 @@ No abras `index.html` directamente desde el Explorador: el juego necesita cargar
 2. El script muestra la dirección local del computador, por ejemplo `http://192.168.1.20:8000`.
 3. Abre esa dirección en el navegador del teléfono. El teléfono y el computador deben estar en la misma red Wi-Fi y el servidor debe seguir abierto.
 
-La copia queda alojada solo en tu computador y no se publica en Internet. Al cerrar la ventana del servidor, deja de estar disponible.
+Al cerrar la ventana del servidor local, la copia deja de estar disponible en la red.
